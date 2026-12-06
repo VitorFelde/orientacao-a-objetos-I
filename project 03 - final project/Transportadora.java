@@ -71,13 +71,15 @@ public class Transportadora implements ImportacaoArquivos {
 
     public void exibirNormais() {
         for (int i = 0; i < totalNormais; i++) {
-            System.out.printf("Nro pedido: %d | Peso: %.2f | Valor do frete: %.2f%n", encomendasNormais[i].getNroPedido(), encomendasNormais[i].getPeso(), encomendasNormais[i].calcularFrete());
+            System.out.printf("Nro pedido: %d - Peso: %.2f - valor do frete: %.2f%n",
+             encomendasNormais[i].getNroPedido(), encomendasNormais[i].getPeso(), encomendasNormais[i].calcularFrete());
         }
     }
 
     public void exibirExpressas() {
         for (int i = 0; i < totalExpressas; i++) {
-            System.out.printf("Nro pedido: %d | Peso: %.2f | Valor do frete: %.2f%n", encomendasExpressas[i].getNroPedido(), encomendasExpressas[i].getPeso(), encomendasExpressas[i].calcularFrete());
+            System.out.printf("Nro pedido: %d - Peso: %.2f - Valor do frete: %.2f%n",
+             encomendasExpressas[i].getNroPedido(), encomendasExpressas[i].getPeso(), encomendasExpressas[i].calcularFrete());
         }
     }
 }
