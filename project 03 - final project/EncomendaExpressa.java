@@ -15,4 +15,11 @@ public class EncomendaExpressa extends EncomendaNormal {
         this.foneContato = foneContato;
     }
 
+    @Override
+    public double calcularFrete() {
+        if (this.prazoDeEntrega <= 2) {
+            return super.calcularFrete() * 1.25;
+        }
+        return super.calcularFrete();
+    }
 }
