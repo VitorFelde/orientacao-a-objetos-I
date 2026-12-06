@@ -15,6 +15,7 @@ public class EncomendaExpressa extends EncomendaNormal {
         this.foneContato = foneContato;
     }
 
+    //overiding significa que estamos trocando o comportamento do metodo filho, em relacao ao metodo pai que é o encomenda normal enesse caso
     @Override
     public double calcularFrete() {
         if (this.prazoDeEntrega <= 2) {
