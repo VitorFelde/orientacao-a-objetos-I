@@ -18,10 +18,10 @@ public class Main {
         int op;
 
         do {
-            System.out.println("1 - Importar arquivo de encomendas");
-            System.out.println("2 - Exibir a lista de encomendas Normais");
-            System.out.println("3 - Exibir a lista de encomendas Expressas");
-            System.out.println("4 - Sair do programa");
+            System.out.println("1) Importar arquivo de encomendas");
+            System.out.println("2) Exibir a lista de encomendas Normais");
+            System.out.println("3) Exibir a lista de encomendas Expressas");
+            System.out.println("4) Sair do programa");
             System.out.println("Escolha uma das opções: ");
             op = Integer.parseInt(leitor.readLine());
 
@@ -38,7 +38,7 @@ public class Main {
                     transportadora.exibirExpressas();
                 break;
                 case 4:
-                    System.out.println("Saindo do programa!");
+                    System.out.println("Saindo do programa");
                 break;
 
                 default:
