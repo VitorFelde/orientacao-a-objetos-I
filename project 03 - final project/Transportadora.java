@@ -6,12 +6,15 @@ public class Transportadora implements ImportacaoArquivos {
     private EncomendaExpressa[] encomendasExpressas = new EncomendaExpressa[1000];
     //foi feito dessa forma pq foi solicitado no exercicio que cada um tenha 1000 posicoes, e seja do tipo da sua classe
     private int totalNormais = 0;
-    private int totalExpressas = 0;
+    private int totalExpressas = 0; //eles sao declarados 0, mas nunca serão declarados 0 dentro do importar dados, ja que nao queremos que os
+    //dados importados anteriormente sejam apagados
     private double precoNormal;
     private double precoExpresso;
 
     @Override //aqui estamos sobrescrevendo o metodo carregar configurações que puxamos do importacao de arquivo, e declarando leitor
     //e fazendo a logica para dividir se uma encomenda é expressa ou normal
+
+    //abre o arqConfig.csv para leitura, e pula a primeira linha de cabeçalho
     public void carregarConfiguracoes(String arqConfig) throws Exception {
         BufferedReader ler = new BufferedReader(new FileReader(arqConfig));
         String linhaLeitura;
@@ -44,15 +47,16 @@ public class Transportadora implements ImportacaoArquivos {
                 //das encomendas normais
                 if (totalNormais < encomendasNormais.length) { //se por acaso na hora da leitura, passar de 1000 objetos lidos, nao roda por causa dess
                     //verificação topj
-                    EncomendaNormal encomenda = new EncomendaNormal();
+                    EncomendaNormal encomenda = new EncomendaNormal(); //instanciando se entrar na condição e atribuindo os valores que vamos visualizar
                     encomenda.setNroPedido(Integer.parseInt(campos[0]));
                     encomenda.setDataPostagem(campos[1]);
                     encomenda.setPeso(Double.parseDouble(campos[4].replace(",", ".")));
                     encomenda.setPrecoKg(precoNormal);
-                    encomendasNormais[totalNormais] = encomenda;
-                    totalNormais++;
+                    encomendasNormais[totalNormais] = encomenda; //guarda as encomendas que salvamos acima no vetor de encomendasnormais na posicao
+                    //total normais, que serve para termos o controle de qual posicao está, e qual a proxima 
+                    totalNormais++; //dai aqui sempre que chega no fim do loop, vamos para a próxima posição
                 } else {
-                    System.out.println("Limite de encomendas normais atingido");
+                    System.out.println("Limite de encomendas normais atingido"); //se o usuario tentar importar mais arquivos do que o maximo permitido
                 }
             } else if (campos[2].equals("EE")) {
                 if (totalExpressas < encomendasExpressas.length) {
