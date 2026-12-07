@@ -1,4 +1,4 @@
-public class EncomendaExpressa extends EncomendaNormal {
+public class EncomendaExpressa extends EncomendaNormal { //aqui estamos fazendo a herança, assim como foi pedido no enunciado
     private int prazoDeEntrega;
     private String foneContato;
     
@@ -16,11 +16,12 @@ public class EncomendaExpressa extends EncomendaNormal {
     }
 
     //overiding significa que estamos trocando o comportamento do metodo filho, em relacao ao metodo pai que é o encomenda normal enesse caso
-    @Override
+    //e estamos sobreescrevendo o metodo, pq o calculo para encomendas expressas é diferente do calculo para encomendas normais
+    @Override //esse é o polimorfismo que foi solicitado no enunciado top
     public double calcularFrete() {
         if (this.prazoDeEntrega <= 2) {
             return super.calcularFrete() * 1.25;
-        } /*se o prazo de entrega for maior ou igual a 2 calculamos a taxa adicional de mais 1,25% por dia*/
+        } /*se o prazo de entrega for menor ou igual a 2 calculamos a taxa adicional de sobre valor base do frete*/
         return super.calcularFrete();
     }
 }
