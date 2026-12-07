@@ -18,6 +18,9 @@ public class Main {
 
         int op;
 
+        //se o nome do arquivo de configuração for digitado errado o programa fecha, e mostra as exceptions devido o throws exception que fizemos nas classes
+        //mas se quisessemos fazer o tratamento para isso, teriamos que usar um try catch, fazendo com que o programa fique mostrando a pergunta, enquanto
+        //o usuario nao escrever o nome esperado
         do {
             System.out.println("1) Importar arquivo de encomendas");
             System.out.println("2) Exibir a lista de encomendas Normais");
