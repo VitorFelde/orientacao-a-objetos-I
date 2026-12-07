@@ -15,7 +15,7 @@ public class Transportadora implements ImportacaoArquivos {
     public void carregarConfiguracoes(String arqConfig) throws Exception {
         BufferedReader ler = new BufferedReader(new FileReader(arqConfig));
         String linhaLeitura;
-        ler.readLine();
+        ler.readLine(); //aqui estamos pulando a primeira linha
 
         while ((linhaLeitura = ler.readLine()) != null) {
             String[] campos = linhaLeitura.split(";");
@@ -35,14 +35,15 @@ public class Transportadora implements ImportacaoArquivos {
     public void importarDados(String arqDadosEntrada) throws Exception {
         BufferedReader ler = new BufferedReader(new FileReader(arqDadosEntrada));
         String linhaLeitura;
-        ler.readLine();
+        ler.readLine(); //aqui também pulando a primeira linha
 
         while ((linhaLeitura = ler.readLine()) != null) {
             String[] campos = linhaLeitura.split(";");
 
             if (campos[2].equals("EN")) { //se a sigla for igual a en que é a sigla para encomendas normais, dai entrada na logica de ler os campos 
                 //das encomendas normais
-                if (totalNormais < encomendasNormais.length) { 
+                if (totalNormais < encomendasNormais.length) { //se por acaso na hora da leitura, passar de 1000 objetos lidos, nao roda por causa dess
+                    //verificação topj
                     EncomendaNormal encomenda = new EncomendaNormal();
                     encomenda.setNroPedido(Integer.parseInt(campos[0]));
                     encomenda.setDataPostagem(campos[1]);
