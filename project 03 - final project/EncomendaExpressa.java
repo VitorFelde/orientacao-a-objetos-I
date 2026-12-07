@@ -20,7 +20,7 @@ public class EncomendaExpressa extends EncomendaNormal {
     public double calcularFrete() {
         if (this.prazoDeEntrega <= 2) {
             return super.calcularFrete() * 1.25;
-        }
+        } /*se o prazo de entrega for maior ou igual a 2 calculamos a taxa adicional de mais 1,25% por dia*/
         return super.calcularFrete();
     }
 }
