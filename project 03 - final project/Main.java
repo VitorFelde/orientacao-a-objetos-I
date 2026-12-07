@@ -13,7 +13,8 @@ public class Main {
     public void menu () throws Exception{
         System.out.println("Digite o nome do arquivo de configuracao: ");
         String arqConfig = leitor.readLine();
-        transportadora.carregarConfiguracoes(arqConfig);
+        transportadora.carregarConfiguracoes(arqConfig); //o nome do arquivo que o usuario digitar, se estiver certo, vai pegar as configurações que foram
+        //feitas na classe transportadora
 
         int op;
 
@@ -42,7 +43,7 @@ public class Main {
                 break;
 
                 default:
-                    System.out.println("Escolha uma das opções válidas!");
+                    System.out.println("Escolha uma das opções válidas");
                 break;
             }
         } while (op != 4);
