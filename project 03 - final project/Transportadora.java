@@ -4,12 +4,14 @@ import java.io.FileReader;
 public class Transportadora implements ImportacaoArquivos {
     private EncomendaNormal[] encomendasNormais = new EncomendaNormal[1000];
     private EncomendaExpressa[] encomendasExpressas = new EncomendaExpressa[1000];
+    //foi feito dessa forma pq foi solicitado no exercicio que cada um tenha 1000 posicoes, e seja do tipo da sua classe
     private int totalNormais = 0;
     private int totalExpressas = 0;
     private double precoNormal;
     private double precoExpresso;
 
-    @Override
+    @Override //aqui estamos sobrescrevendo o metodo carregar configurações que puxamos do importacao de arquivo, e declarando leitor
+    //e fazendo a logica para dividir se uma encomenda é expressa ou normal
     public void carregarConfiguracoes(String arqConfig) throws Exception {
         BufferedReader ler = new BufferedReader(new FileReader(arqConfig));
         String linhaLeitura;
@@ -29,6 +31,7 @@ public class Transportadora implements ImportacaoArquivos {
     }
 
     @Override
+    //mesma coisa ali de cima, mas agora no metodo importar dados, onde estamos declarando um filereader
     public void importarDados(String arqDadosEntrada) throws Exception {
         BufferedReader ler = new BufferedReader(new FileReader(arqDadosEntrada));
         String linhaLeitura;
@@ -37,8 +40,9 @@ public class Transportadora implements ImportacaoArquivos {
         while ((linhaLeitura = ler.readLine()) != null) {
             String[] campos = linhaLeitura.split(";");
 
-            if (campos[2].equals("EN")) {
-                if (totalNormais < encomendasNormais.length) {
+            if (campos[2].equals("EN")) { //se a sigla for igual a en que é a sigla para encomendas normais, dai entrada na logica de ler os campos 
+                //das encomendas normais
+                if (totalNormais < encomendasNormais.length) { 
                     EncomendaNormal encomenda = new EncomendaNormal();
                     encomenda.setNroPedido(Integer.parseInt(campos[0]));
                     encomenda.setDataPostagem(campos[1]);
@@ -47,7 +51,7 @@ public class Transportadora implements ImportacaoArquivos {
                     encomendasNormais[totalNormais] = encomenda;
                     totalNormais++;
                 } else {
-                    System.out.println("Limite de encomendas normais atingido!");
+                    System.out.println("Limite de encomendas normais atingido");
                 }
             } else if (campos[2].equals("EE")) {
                 if (totalExpressas < encomendasExpressas.length) {
@@ -61,7 +65,7 @@ public class Transportadora implements ImportacaoArquivos {
                     encomendasExpressas[totalExpressas] = encomenda;
                     totalExpressas++;
                 } else {
-                    System.out.println("Limite de encomendas expressas atingido!");
+                    System.out.println("Limite de encomendas expressas atingido");
                 }
             }
         }
