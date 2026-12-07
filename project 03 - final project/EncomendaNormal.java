@@ -3,7 +3,7 @@ public class EncomendaNormal {
     private String dataPostagem;
     private double peso;
     private double precoKg;
-        
+    //atributos privados seguindo o encapsulamento que foi solicitado no exercicio
     public int getNroPedido() {
         return nroPedido;
     }
